@@ -120,15 +120,20 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
   return (
     <section
       aria-labelledby="monument-heading"
-      className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between px-4 py-5 sm:px-6 sm:py-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12"
+      className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-evenly gap-2.5 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12"
     >
       {/* Mimari fotoğraf ve SVG hizalama çerçevesi */}
       <div className="flex w-full items-center justify-center lg:col-span-7">
         <div
-          className={`relative w-full overflow-hidden rounded-2xl border border-white/15 bg-[#050607] shadow-2xl ${
-            isActivePortrait ? 'max-w-[360px] sm:max-w-[400px] lg:max-w-[420px]' : 'max-w-full'
+          className={`relative mx-auto overflow-hidden rounded-2xl border border-white/15 bg-[#050607] shadow-2xl ${
+            isActivePortrait
+              ? '[--frame-max-h:43dvh] sm:[--frame-max-h:48dvh] lg:[--frame-max-h:66dvh]'
+              : '[--frame-max-h:38dvh] sm:[--frame-max-h:46dvh] lg:[--frame-max-h:62dvh]'
           }`}
-          style={{aspectRatio: `${activeDimensions.width} / ${activeDimensions.height}`}}
+          style={{
+            aspectRatio: `${activeDimensions.width} / ${activeDimensions.height}`,
+            width: `min(100%, calc(var(--frame-max-h) * ${activeDimensions.width} / ${activeDimensions.height}))`,
+          }}
         >
           {/* Yavaş bağlantı için sade yüklenme durumu */}
           {!activeImageLoaded && (
@@ -323,17 +328,17 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
       </div>
 
       {/* Yapı bilgisi, aşama geçişi ve bir sonraki keşif düğmesi */}
-      <div className="mt-5 flex flex-col lg:col-span-5 lg:mt-0">
-        <div className="rounded-2xl border border-white/12 bg-[#050607]/88 p-5 backdrop-blur-md">
+      <div className="flex w-full flex-col lg:col-span-5">
+        <div className="mx-auto w-full max-w-[440px] rounded-2xl border border-white/12 bg-[#050607]/88 p-3.5 backdrop-blur-md sm:p-5 lg:max-w-none">
           <div>
             <h1
               id="monument-heading"
-              className="font-display text-3xl font-medium tracking-tight text-[#F4F5F6] sm:text-4xl [text-wrap:balance]"
+              className="font-display text-2xl font-medium tracking-tight text-[#F4F5F6] sm:text-4xl [text-wrap:balance]"
             >
               {example.monumentName}
             </h1>
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-[#CBD5E1]">
+            <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs text-[#CBD5E1] sm:mt-2 sm:text-sm">
               <span className="text-[#F4F5F6]">{example.city}</span>
               <span aria-hidden="true" className="text-[#FCD34D]">
                 ·
@@ -343,7 +348,7 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
           </div>
 
           {/* Görünüm seçici */}
-          <div className="mt-5 flex flex-wrap items-center gap-2">
+          <div className="mt-2.5 flex flex-wrap items-center gap-2 sm:mt-5">
             <div
               role="group"
               aria-label="Fotoğraf görünümü"
@@ -352,7 +357,7 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
               <button
                 type="button"
                 onClick={handleSelectContext}
-                className={`min-h-[40px] rounded-md px-3.5 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] ${
+                className={`min-h-[36px] rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] sm:min-h-[40px] sm:px-3.5 ${
                   !isDetailStage
                     ? 'bg-[#FCD34D]/18 text-[#FEF08A]'
                     : 'text-[#A1A8B0] hover:text-[#F4F5F6]'
@@ -363,7 +368,7 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
               <button
                 type="button"
                 onClick={handleSelectDetailWithLine}
-                className={`min-h-[40px] rounded-md px-3.5 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] ${
+                className={`min-h-[36px] rounded-md px-3 text-xs font-medium transition-colors whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] sm:min-h-[40px] sm:px-3.5 ${
                   isDetailStage
                     ? 'bg-[#FCD34D]/18 text-[#FEF08A]'
                     : 'text-[#A1A8B0] hover:text-[#F4F5F6]'
@@ -377,7 +382,7 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
               <button
                 type="button"
                 onClick={handleSelectDetailWithLine}
-                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-lg px-3 text-xs font-medium text-[#CBD5E1] transition-colors hover:text-[#FCD34D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] whitespace-nowrap"
+                className="inline-flex min-h-[40px] items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-[#CBD5E1] transition-colors hover:text-[#FCD34D] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] whitespace-nowrap sm:min-h-[44px] sm:px-3"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Çizgiyi göster</span>
@@ -385,12 +390,12 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
             )}
           </div>
 
-          <div className="mt-6">
+          <div className="mt-3 sm:mt-6">
             <button
               type="button"
               onClick={onExploreAnother}
               disabled={!hasSeenDetail}
-              className="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#FCD34D]/65 bg-[#FCD34D]/14 px-5 py-3 text-sm font-medium text-[#FEF08A] transition-colors active:scale-[0.99] hover:bg-[#FCD34D]/24 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#FCD34D]/14 whitespace-nowrap lg:w-auto lg:px-7"
+              className="flex min-h-[44px] w-full items-center justify-center rounded-xl border border-[#FCD34D]/65 bg-[#FCD34D]/14 px-5 py-2.5 text-sm font-medium text-[#FEF08A] transition-colors active:scale-[0.99] hover:bg-[#FCD34D]/24 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#FCD34D]/14 whitespace-nowrap sm:min-h-[48px] sm:py-3 lg:w-auto lg:px-7"
             >
               Başka bir örnek keşfet
             </button>

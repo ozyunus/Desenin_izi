@@ -467,17 +467,19 @@ export function SquareBuilder({onComplete}: SquareBuilderProps) {
   return (
     <section
       aria-labelledby="builder-heading"
-      className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-between px-4 py-5 sm:px-6 sm:py-8 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12"
+      className="mx-auto flex w-full max-w-5xl flex-1 flex-col justify-evenly gap-2.5 px-4 py-2.5 sm:gap-4 sm:px-6 sm:py-6 lg:grid lg:grid-cols-12 lg:items-center lg:gap-12"
     >
-      <div className="flex flex-col items-center text-center lg:col-span-5 lg:items-start lg:text-left">
-        <div className="w-full max-w-[440px] rounded-2xl border border-white/15 bg-[#050607]/88 px-5 py-4 shadow-xl backdrop-blur-md lg:max-w-none lg:p-6">
+      <div className="flex w-full flex-col items-center text-center lg:col-span-5 lg:items-start lg:text-left">
+        <div className="w-full max-w-[440px] rounded-2xl border border-white/15 bg-[#050607]/88 px-4 py-3 shadow-xl backdrop-blur-md sm:px-5 sm:py-4 lg:max-w-none lg:p-6">
           <h1
             id="builder-heading"
-            className="font-display text-3xl font-medium tracking-tight text-[#F4F5F6] sm:text-4xl lg:text-5xl [text-wrap:balance]"
+            className="font-display text-2xl font-medium tracking-tight text-[#F4F5F6] sm:text-4xl lg:text-5xl [text-wrap:balance]"
           >
             Kendi desenini oluştur
           </h1>
-          <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#D1D5DB] sm:text-base lg:mt-3">{helperCopy}</p>
+          <p className="mt-1 max-w-sm text-xs leading-relaxed text-[#D1D5DB] sm:mt-2 sm:text-base lg:mt-3">
+            {helperCopy}
+          </p>
 
           <div className="mt-6 hidden lg:block">
             <button
@@ -492,8 +494,14 @@ export function SquareBuilder({onComplete}: SquareBuilderProps) {
         </div>
       </div>
 
-      <div className="mt-4 flex flex-col items-center lg:col-span-7 lg:mt-0">
-        <div className="relative w-full max-w-[440px] rounded-2xl border border-white/15 bg-[#050607]/96 p-2 shadow-2xl sm:p-3 lg:max-w-[540px]">
+      <div className="flex w-full flex-col items-center lg:col-span-7">
+        <div
+          className="relative mx-auto rounded-2xl border border-white/15 bg-[#050607]/96 p-1.5 shadow-2xl [--builder-max-h:44dvh] sm:p-3 sm:[--builder-max-h:50dvh] lg:[--builder-max-h:62dvh]"
+          style={{
+            aspectRatio: `${SVG_WIDTH} / ${SVG_HEIGHT}`,
+            width: `min(100%, calc(var(--builder-max-h) * ${SVG_WIDTH} / ${SVG_HEIGHT}))`,
+          }}
+        >
           <svg
             ref={svgRef}
             viewBox={`0 0 ${SVG_WIDTH} ${SVG_HEIGHT}`}
@@ -502,7 +510,7 @@ export function SquareBuilder({onComplete}: SquareBuilderProps) {
             onPointerMove={handleSharedPointerMove}
             onPointerUp={handleSharedPointerUpOrCancel}
             onPointerCancel={handleSharedPointerUpOrCancel}
-            className="h-auto w-full select-none touch-none"
+            className="h-full w-full select-none touch-none"
             style={{touchAction: 'none'}}
           >
             <defs>
@@ -866,12 +874,12 @@ export function SquareBuilder({onComplete}: SquareBuilderProps) {
           </svg>
         </div>
 
-        <div className="mt-5 w-full max-w-[440px] lg:hidden">
+        <div className="mt-2.5 w-full max-w-[440px] sm:mt-4 lg:hidden">
           <button
             type="button"
             onClick={handleActionButton}
             disabled={showGild}
-            className="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#FCD34D]/70 bg-[#050607]/92 px-5 py-3 text-sm font-medium text-[#FEF08A] shadow-xl backdrop-blur-md transition-colors active:scale-[0.99] hover:bg-[#0B0E11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] disabled:cursor-default disabled:opacity-45 whitespace-nowrap"
+            className="flex min-h-[46px] w-full items-center justify-center rounded-xl border border-[#FCD34D]/70 bg-[#050607]/92 px-5 py-2.5 text-sm font-medium text-[#FEF08A] shadow-xl backdrop-blur-md transition-colors active:scale-[0.99] hover:bg-[#0B0E11] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] disabled:cursor-default disabled:opacity-45 whitespace-nowrap"
           >
             {buttonLabel}
           </button>
