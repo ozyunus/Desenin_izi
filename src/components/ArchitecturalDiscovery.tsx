@@ -11,7 +11,8 @@ interface ArchitecturalDiscoveryProps {
 type DiscoveryStage = 'context' | 'detail-aligned' | 'detail-pure';
 
 const CONTEXT_HOLD_MS = 2600;
-const ALIGNED_HOLD_MS = 3200;
+const STAR_DRAW_DURATION_MS = 5000;
+const ALIGNED_HOLD_MS = STAR_DRAW_DURATION_MS + 1800;
 
 export function ArchitecturalDiscovery({example, onExploreAnother}: ArchitecturalDiscoveryProps) {
   const contextImgRef = useRef<HTMLImageElement | null>(null);
@@ -65,8 +66,11 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
 
     if (!detailLoaded && !detailError) return;
 
+    let innerRaf = 0;
     const drawRaf = requestAnimationFrame(() => {
-      setStarDrawn(true);
+      innerRaf = requestAnimationFrame(() => {
+        setStarDrawn(true);
+      });
     });
 
     const fadeTimer = window.setTimeout(() => {
@@ -75,6 +79,7 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
 
     return () => {
       cancelAnimationFrame(drawRaf);
+      cancelAnimationFrame(innerRaf);
       window.clearTimeout(fadeTimer);
     };
   }, [stage, detailLoaded, detailError]);
@@ -292,7 +297,7 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
                 style={{
                   strokeDasharray: starPerimeter,
                   strokeDashoffset: starDrawn ? 0 : starPerimeter,
-                  transition: 'stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1)',
+                  transition: `stroke-dashoffset ${STAR_DRAW_DURATION_MS}ms cubic-bezier(0.35, 0.1, 0.25, 1)`,
                 }}
               />
               <path
@@ -304,7 +309,7 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
                 style={{
                   strokeDasharray: starPerimeter,
                   strokeDashoffset: starDrawn ? 0 : starPerimeter,
-                  transition: 'stroke-dashoffset 900ms cubic-bezier(0.16, 1, 0.3, 1)',
+                  transition: `stroke-dashoffset ${STAR_DRAW_DURATION_MS}ms cubic-bezier(0.35, 0.1, 0.25, 1)`,
                 }}
               />
             </svg>
