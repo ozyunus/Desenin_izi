@@ -24,6 +24,7 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
   const [contextError, setContextError] = useState(false);
   const [detailError, setDetailError] = useState(false);
   const [starDrawn, setStarDrawn] = useState(false);
+  const [hasSeenDetail, setHasSeenDetail] = useState(false);
 
   // Önceden önbelleğe alınmış (cached) görsellerin onLoad kaçırmasını önle
   useEffect(() => {
@@ -57,6 +58,10 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
 
   // Yakın plan yüklendikten sonra yıldız çizgisini göster, ardından söndür
   useEffect(() => {
+    if (stage === 'detail-aligned' || stage === 'detail-pure') {
+      setHasSeenDetail(true);
+    }
+
     if (stage !== 'detail-aligned') {
       if (stage === 'context') {
         setStarDrawn(false);
@@ -384,7 +389,8 @@ export function ArchitecturalDiscovery({example, onExploreAnother}: Architectura
             <button
               type="button"
               onClick={onExploreAnother}
-              className="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#FCD34D]/65 bg-[#FCD34D]/14 px-5 py-3 text-sm font-medium text-[#FEF08A] transition-colors active:scale-[0.99] hover:bg-[#FCD34D]/24 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] whitespace-nowrap lg:w-auto lg:px-7"
+              disabled={!hasSeenDetail}
+              className="flex min-h-[48px] w-full items-center justify-center rounded-xl border border-[#FCD34D]/65 bg-[#FCD34D]/14 px-5 py-3 text-sm font-medium text-[#FEF08A] transition-colors active:scale-[0.99] hover:bg-[#FCD34D]/24 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FCD34D] disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-[#FCD34D]/14 whitespace-nowrap lg:w-auto lg:px-7"
             >
               Başka bir örnek keşfet
             </button>
